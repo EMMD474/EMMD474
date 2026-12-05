@@ -40,21 +40,22 @@ def fetch():
         languages(first:10){edges{size node{name color}}} }}
     }}""", u=USER)["user"]
 
-    days, commits = {}, 0
+    days, commits, reviews = {}, 0, 0
     now = dt.datetime.now(dt.timezone.utc)
     for year in range(int(user["createdAt"][:4]), now.year + 1):
         c = gql("""query($u:String!,$f:DateTime!,$t:DateTime!){ user(login:$u){
           contributionsCollection(from:$f,to:$t){
-            totalCommitContributions
+            totalCommitContributions totalPullRequestReviewContributions
             contributionCalendar{weeks{contributionDays{date contributionCount}}}
           }}}""", u=USER, f=f"{year}-01-01T00:00:00Z",
                 t=min(now, dt.datetime(year, 12, 31, 23, 59, 59, tzinfo=dt.timezone.utc)).isoformat(),
                 )["user"]["contributionsCollection"]
         commits += c["totalCommitContributions"]
+        reviews += c["totalPullRequestReviewContributions"]
         for week in c["contributionCalendar"]["weeks"]:
             for d in week["contributionDays"]:
                 days[dt.date.fromisoformat(d["date"])] = d["contributionCount"]
-    return user, days, commits
+    return user, days, commits, reviews
 
 
 def streaks(days):
@@ -85,9 +86,35 @@ def card(name, width, height, title, body):
         f'{text(24, 34, title, 15, ACCENT, 600)}{"".join(body)}</svg>\n')
 
 
-def tiles(name, title, items, width=840):
-    step = width / len(items)
-    body = []
+def grade(commits, prs, issues, reviews, stars, followers):
+    """Letter grade and percentile, using the github-readme-stats formula."""
+    def exp(x):
+        return 1 - 2 ** -x
+
+    def soft(x):
+        return x / (1 + x)
+
+    parts = [(2, exp(commits / 1000)), (3, exp(prs / 50)), (1, exp(issues / 25)),
+             (1, exp(reviews / 2)), (4, soft(stars / 50)), (1, soft(followers / 10))]
+    percentile = 100 * (1 - sum(w * v for w, v in parts) / sum(w for w, _ in parts))
+    levels = zip((1, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100),
+                 ("S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C"))
+    return next(level for limit, level in levels if percentile <= limit), percentile
+
+
+def ring(letter, percentile):
+    length = 2 * 3.14159 * 36
+    return [f'<circle cx="760" cy="62" r="36" fill="none" stroke="{BORDER}" stroke-width="7"/>',
+            f'<circle cx="760" cy="62" r="36" fill="none" stroke="{ACCENT}" stroke-width="7" '
+            f'stroke-linecap="round" stroke-dasharray="{length * (100 - percentile) / 100:.1f} {length:.1f}" '
+            'transform="rotate(-90 760 62)"/>',
+            text(760, 71, letter, 26, TEXT, 700, "middle"),
+            text(760, 118, "Grade", 12, MUTED, anchor="middle")]
+
+
+def tiles(name, title, items, badge=None, width=840):
+    step = (width - (160 if badge else 0)) / len(items)
+    body = list(badge or [])
     for i, (value, label) in enumerate(items):
         x = step * i + step / 2
         body += [text(x, 82, f"{value:,}", 30, TEXT, 700, "middle"),
@@ -164,7 +191,7 @@ def repo_card(repo):
 
 
 def main():
-    user, days, commits = fetch()
+    user, days, commits, reviews = fetch()
     OUT.mkdir(exist_ok=True)
     repos = user["repositories"]["nodes"]
     own = [r for r in repos if not r["isFork"]]
@@ -175,7 +202,9 @@ def main():
 
     tiles("stats", "GitHub stats", [
         (total, "Contributions"), (commits, "Commits"), (prs, "Pull requests"),
-        (user["issues"]["totalCount"], "Issues"), (stars, "Stars earned")])
+        (user["issues"]["totalCount"], "Issues"), (stars, "Stars earned")],
+        badge=ring(*grade(commits, prs, user["issues"]["totalCount"], reviews,
+                          stars, user["followers"]["totalCount"])))
     tiles("streak", "Streak", [
         (current, "Current streak (days)"), (longest, "Longest streak (days)"),
         (sum(1 for n in days.values() if n), "Active days")])
