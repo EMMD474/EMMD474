@@ -43,86 +43,67 @@ const emmanuel = {
 
 ### 🛠️ Tech Stack
 
-**Languages**
-<p>
-  <img src="https://skillicons.dev/icons?i=python,go,java,js,ts,php,kotlin" />
-</p>
-
-**Frontend**
-<p>
-  <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,html,css" />
-</p>
-
-**Backend & Database**
-<p>
-  <img src="https://skillicons.dev/icons?i=flask,laravel,mysql,postgres,supabase" />
-</p>
-
-**Tools & Platforms**
-<p>
-  <img src="https://skillicons.dev/icons?i=git,github,docker,linux,figma,vscode" />
-</p>
+| | |
+| :-- | :-- |
+| **Languages** | <img src="https://skillicons.dev/icons?i=python,go,java,js,ts,php,kotlin" alt="Python, Go, Java, JavaScript, TypeScript, PHP, Kotlin" /> |
+| **Frontend** | <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,html,css" alt="React, Next.js, Tailwind, HTML, CSS" /> |
+| **Backend & Data** | <img src="https://skillicons.dev/icons?i=flask,laravel,mysql,postgres,supabase" alt="Flask, Laravel, MySQL, PostgreSQL, Supabase" /> |
+| **Tools** | <img src="https://skillicons.dev/icons?i=git,github,docker,linux,figma,vscode" alt="Git, GitHub, Docker, Linux, Figma, VS Code" /> |
 
 ---
 
-### 📌 Pinned Project Highlights
+### 📌 Project Highlights
 
-> 🔹 **University Hostel Link (UHL)** — helps university students find suitable boarding houses, with search and filtering.
->
-> 🔹 **Aptitude Test System** — lets employers create and manage aptitude tests for prospective hires.
->
-> 🔹 **BudgetByte** — an expense tracker built to help people manage spending, with mobile expansion planned.
->
-> 🔹 **Planner App** — AI-assisted planner that spreads tasks across the week based on importance and deadlines.
+| Project | What it does |
+| :-- | :-- |
+| **University Hostel Link (UHL)** | Helps university students find suitable boarding houses, with search and filtering |
+| **Aptitude Test System** | Lets employers create and manage aptitude tests for prospective hires |
+| **BudgetByte** | Expense tracker for managing spending, with mobile expansion planned |
+| **Planner App** | AI-assisted planner that spreads tasks across the week by importance and deadline |
 
 ### 🚀 A Few Repos Worth a Look
 
 <p align="center">
-  <a href="https://github.com/EMMD474/fortress-key-cli"><img src="https://github-readme-stats.vercel.app/api/pin/?username=EMMD474&repo=fortress-key-cli&theme=tokyonight" /></a>
-  <a href="https://github.com/EMMD474/zambian-wordlist-gen"><img src="https://github-readme-stats.vercel.app/api/pin/?username=EMMD474&repo=zambian-wordlist-gen&theme=tokyonight" /></a>
+  <a href="https://github.com/EMMD474/study-tracker"><img src="assets/repo-study-tracker.svg" alt="study-tracker" width="49%" /></a>
+  <a href="https://github.com/EMMD474/devlog"><img src="assets/repo-devlog.svg" alt="devlog" width="49%" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/EMMD474/Password_Generator"><img src="https://github-readme-stats.vercel.app/api/pin/?username=EMMD474&repo=Password_Generator&theme=tokyonight" /></a>
-  <a href="https://github.com/EMMD474/study-tracker"><img src="https://github-readme-stats.vercel.app/api/pin/?username=EMMD474&repo=study-tracker&theme=tokyonight" /></a>
+  <a href="https://github.com/EMMD474/mdgraph"><img src="assets/repo-mdgraph.svg" alt="mdgraph" width="49%" /></a>
+  <a href="https://github.com/EMMD474/fortress-key"><img src="assets/repo-fortress-key.svg" alt="fortress-key" width="49%" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/EMMD474/zambian-wordlist-gen"><img src="assets/repo-zambian-wordlist-gen.svg" alt="zambian-wordlist-gen" width="49%" /></a>
+  <a href="https://github.com/EMMD474/computer-architecture-hardware"><img src="assets/repo-computer-architecture-hardware.svg" alt="computer-architecture-hardware" width="49%" /></a>
 </p>
 
 ---
 
 ### 🌱 Currently Learning
 
-- Natural Language Processing (NLP)
-- Cloud-based app development
-- Kotlin mobile development
-- Secure messaging and software design
-- Better backend architecture and system design
-- Computer Organization and Architecture
-- IoT Fundamentals
-- Networking
+`Natural Language Processing (NLP)` ·
+`Cloud-based app development` ·
+`Kotlin mobile development` ·
+`Secure messaging and software design` ·
+`Better backend architecture and system design` ·
+`Computer Organization and Architecture` ·
+`IoT Fundamentals` ·
+`Networking`
 
 ---
 
 ### 📊 GitHub Stats
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=EMMD474&show_icons=true&theme=tokyonight&count_private=true&include_all_commits=true" alt="GitHub Stats" width="49%" />
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=EMMD474&theme=tokyonight" alt="GitHub Streak" width="49%" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=EMMD474&layout=compact&theme=tokyonight&langs_count=8" alt="Top Languages" />
-</p>
+<p align="center"><img src="assets/stats.svg" alt="GitHub stats" width="100%" /></p>
+<p align="center"><img src="assets/streak.svg" alt="Contribution streak" width="100%" /></p>
+<p align="center"><img src="assets/languages.svg" alt="Most used languages" width="100%" /></p>
 
 ### 🏆 GitHub Trophies
 
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=EMMD474&theme=tokyonight&no-frame=true&row=1&column=6" alt="GitHub Trophies" />
-</p>
+<p align="center"><img src="assets/trophies.svg" alt="GitHub trophies" width="100%" /></p>
 
 ### 📈 Contribution Graph
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=EMMD474&theme=tokyo-night" alt="Contribution Graph" />
-</p>
+<p align="center"><img src="assets/activity.svg" alt="Contributions over the last 31 days" width="100%" /></p>
 
 ---
 
